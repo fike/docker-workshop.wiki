@@ -92,7 +92,7 @@ No diretório do workshop há um arquivo docker-compose.yml no qual tem as infor
 
     #docker-compose stop
 
-Com o Docker Compose é possível simular o auto scale de alguns IaaS e orquestradores de containers, no repositório deste workshop tem o arquivo docker-compose-scale.yml específico para isso usando o Traefik como Load Balance
+Com o Docker Compose é possível simular o auto scale de alguns IaaS e orquestradores de containers, no repositório deste workshop tem o arquivo docker-compose-scale.yml específico para isso usando o Traefik como Load Balance. (**Ainda não funciona no Play-With-Docker**)
 
 14 - Subindo o app e redis via Docker Compose. Após a execução do Docker Compose, o app estará disponível da mesma fora mencionado (http://localhost:4000). Abra o browser novamente e recarregue algumas, observe que o hostname não variou até então.
 
@@ -102,10 +102,13 @@ Com o Docker Compose é possível simular o auto scale de alguns IaaS e orquestr
     Executando os containers
     #docker-compose -f docker-compose-scale.yml up -d  
 
-15 - O arquivo de configuração docker-compose-scale.yml tem dois serviços: hello e redis, crie novas instâncias usando o argumento _scale=5_.
+15 - O arquivo de configuração docker-compose-scale.yml tem dois serviços: hello e redis. O  comando abaixo irá aumentar os containers de hello para 5
     
     #docker-compose -f docker-compose-scale.yml up -d --scale hello=5
 
+Abra o browser novamente em http://localhost:4000/ e recarregue a página algumas vezes. O hostname deverá ser diferente toda vez que abrir a página, isso porque a cada requisição o Traefik está enviando a requisição para um container.
+
+16 - Alguns comandos avançados. 
 
     #docker inspect
 
