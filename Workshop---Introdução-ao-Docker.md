@@ -21,16 +21,19 @@ Este é um workshop de introdução ao Docker, o app usado neste workshop é bas
 
 **Bônus**: Uma boa prática recomendada para gerenciar versão da imagem, mantenedor da imagem e qualquer outras informação; recomendá-se usar o LABEL no Dockerfile ou usar o parâmetro --label
 
-    Gerar a imagem com diversos label
-    #docker build -t hello:1 --label app=hello --label MAINTAINER=Foobar --label build=1 .
+    Gera a imagem com diversos label
+    #docker build -t hello:2 --label app=hello --label MAINTAINER="Foo bar <foo@bar.com>"  --label build=1 .
 
-    Listar as imagens
+    Lista as imagens
     #docker images
 
-5 - Rodar o app e mostrar sem conexão com redis (não obrigatório para as pessoas rodarem juntos, apenas para mostrar a complexidade de rodar as coisas sem docker-compose
+5 - Para acessar uma porta dentro de um container é necessário passar para o Docker quais portas serão expostas. O app do workshop roda na porta 80/TCP, para acessar essa porta é necessário dizer para o Docker qual porta externa será mapeada. O parâmetro de mapeamento de porta é sempre POR_EXTERNA:PORTA_INTERNA.
+
     #docker run -d -p 4000:80 hello
 
-Abrir o browser e mostrar que está sem conexão
+O site estará disponível via http://localhost:4000 ou um pequeno link no play-with-docker com o número 4000.
+
+![](https://lh4.googleusercontent.com/pVRS33JJ8lcAuuD4PZZS9Ar_VptmizFgpIlfac0lJbGHA1OZO7wF5OEt3jsYl26Q7V4e4JM1=w1920-h970)
 
 Criar uma rede
     #docker network create workshop
