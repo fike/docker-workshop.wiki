@@ -35,6 +35,7 @@ O site estará disponível via http://localhost:4000 ou um pequeno link no play-
 
 ![](https://lh4.googleusercontent.com/pVRS33JJ8lcAuuD4PZZS9Ar_VptmizFgpIlfac0lJbGHA1OZO7wF5OEt3jsYl26Q7V4e4JM1=w1920-h970)
 
+
 Criar uma rede
     #docker network create workshop
 
