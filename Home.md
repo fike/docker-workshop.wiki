@@ -33,7 +33,7 @@ Este é um workshop de introdução ao Docker, o app usado neste workshop é bas
 
 O site estará disponível via http://localhost:4000 ou um pequeno link no play-with-docker com o número 4000.
 
-![](https://lh4.googleusercontent.com/pVRS33JJ8lcAuuD4PZZS9Ar_VptmizFgpIlfac0lJbGHA1OZO7wF5OEt3jsYl26Q7V4e4JM1=w1920-h970)
+![](https://lh5.googleusercontent.com/aCw9pUcku2v52X_YO9Ef-XpFfQmfPsiyYp6d180McUduI5vNL_0_rppJaR3w-lZRIzxDHVyi=w1920-h970)
 
 
 Criar uma rede
