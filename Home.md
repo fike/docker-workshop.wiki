@@ -1,45 +1,33 @@
-Passos para criar app e linkar.
+Este é um workshop de introdução ao Docker, o app usado neste workshop é basicamente o hello world em python da documentação oficial da Docker. Siga os passos abaixo, converse com outras pessoas que estão participando do workshop e/ou com os responsáveis sobre qualquer dúvida sobre os passos.
 
-Criar o Dockerfile do app.py e falar dos passos da geração de imagem, mostrar os passos e layers
+1 - Clonar o repositório Git do workshop
 
-    # Use an official Python runtime as a parent image
-    FROM python:2.7-slim
- 
-    # Set the working directory to /app
-    WORKDIR /app
-    
-    # Copy the current directory contents into the container at /app
-    ADD . /app
-    
-    # Install any needed packages specified in requirements.txt
-    RUN pip install -r requirements.txt
-    
-    # Make port 80 available to the world outside this container
-    EXPOSE 80
-    
-    # Define environment variable
-    ENV NAME World
-    
-    # Run app.py when the container launches
-    CMD ["python", "app.py"]
-    
+    #git clone https://github.com/fike/docker-workshop.git
+    #cd docker-workshop
 
-Gerando a imagem
-   #docker build -t  hello 
+2 - O docker gera as imagens de containers através das instruções contidas no [Dockerfile](https://docs.docker.com/engine/reference/builder/). Para criar uma image usando Dockerfile usa-se o comando **docker build**. O -t é para definir o nome da imagem (tag).
+    
+    #docker build -t hello .
 
+**Bônus**: Uma leitura posterior é recomendada no "[Best practices for writing Dockerfiles](https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/)"
 
-Mostrar como é uma imagem, tags e IDs
+3 - A imagem criada será criada no computador onde foi executado o docker build, as imagens em cache/armazenadas podem ser visualizadas usando o comando abaixo:
 
     #docker images
 
-Mostrar como usar tags e labels 
-    #docker build -t hello:1
-    #docker build -t hello:1 --label app=hello --label build=1 .
+4 - Se quiser gerar novamente uma imagem e manter a anterior com o mesmo nome, pode-se definir uma tag no momento da geração da imagem.
 
+    #docker build -t hello:1 .
 
+**Bônus**: Uma boa prática recomendada para gerenciar versão da imagem, mantenedor da imagem e qualquer outras informação; recomendá-se usar o LABEL no Dockerfile ou usar o parâmetro --label
+
+    Gerar a imagem com diversos label
+    #docker build -t hello:1 --label app=hello --label MAINTAINER=Foobar --label build=1 .
+
+    Listar as imagens
     #docker images
 
-Rodar o app e mostrar sem conexão com redis (não obrigatório para as pessoas rodarem juntos, apenas para mostrar a complexidade de rodar as coisas sem docker-compose
+5 - Rodar o app e mostrar sem conexão com redis (não obrigatório para as pessoas rodarem juntos, apenas para mostrar a complexidade de rodar as coisas sem docker-compose
     #docker run -d -p 4000:80 hello
 
 Abrir o browser e mostrar que está sem conexão
