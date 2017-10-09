@@ -35,52 +35,77 @@ O site estará disponível via http://localhost:4000 ou um pequeno link no play-
 
 ![](https://lh5.googleusercontent.com/aCw9pUcku2v52X_YO9Ef-XpFfQmfPsiyYp6d180McUduI5vNL_0_rppJaR3w-lZRIzxDHVyi=w1920-h970)
 
+O Hello World do app deste workshop usa o Redis para contar os acessos. Mas antes de subir o Redis é necessário criar uma rede na qual será feita a comunicação do app e ele.
 
-Criar uma rede
+6 - Criar a rede _workshop_
+
     #docker network create workshop
 
-Bonus, mostrar dois containers comunicando
-     
-    #docker run -it --name foo --network workshop debian bash
-    #ping bar
-
-Num outro terminal
-
-    #docker run -it --name bar --network workshop debian bash     
-    #ping foo
-
-    #docker run -d --name redis --network workshop redis
-
-    #docker run -d --name hello --network -p 4000:80 hello
-
-Mostrar volumes 
+7 - A rede criada é só rodar o container do Redis e do App na mesma rede. Não se esqueça de finalizar o container do app.
     
-    #docker volume create workshop_data
+    Finalizar o container do app
+    #docker stop $(docker ps | grep hello | awk '{ print $1 }')
+    
+    Executando o redis
+    #docker run -d --name redis --network workshop redis
+    
+    Executando o app
+    #docker run -d --name hello --network workshop -p 4000:80 hello
 
+8 - Como passo 5, abra no browser a URL http://localhost:4000/ ou clique no **4000** se estiver usando o Play-With-Docker. Faça o reload algumas vezes, contador irá funcionar desta vez. 
+
+9 - Compartilhando volumes (State-full cases). O Docker possibilita compartilhar volumes entre containers e simples de fazer.
+
+    Criando volume
+    #docker volume create workshop_data
+    
+    Lista os volumes criados
+    #docker volume ls
+
+    Executar um container e criar um arquivo com alguma informação
     #docker run --it -v workshop_data:/storage debian bash
     #echo “Oi, consegue ler?“ > /storage/README
+    #exit
 
-Rodar num outro terminal
-    
+10 - O container no passo anterior criou um arquivo em /storage como o nome README. Acrescente mais uma informação executando outro container
+
     #docker run --it -v workshop_data:/storage debian bash
     #cat /storage/REAME
     #echo “Sim, consigo ler!” >> /storage/README
+    #exit
 
-Docker Compose
+O Docker Compose facilita a comunicação de entre containers para fazer testes ou em desenvolvimento de aplicações. (Não deve ser usado em ambientes de produção)
+No diretório do workshop há um arquivo docker-compose.yml no qual tem as informações para subir o app deste workshop e o Redis. 
     
+11 - Gerando as imagens    
+
     #docker-compose build
 
+12 - Executando os containers via Docker Compose. Como o docker (comando), o Docker Compose também tem o argumento **ps** para listar os containers.
+
     #docker-compose up 
+    
+    Listar o containers em execução
+    #docker-compose ls 
 
-Mostrar como pode escalar os containers usando o docker-compose com traefik
+13 - Finalize os containers em execução
 
-    #docker-compose -f docker-compose-scale.yml up
+    #docker-compose stop
 
-Abrir o browser em http://localhost e reload algumas vezes
+Com o Docker Compose é possível simular o auto scale de alguns IaaS e orquestradores de containers, no repositório deste workshop tem o arquivo docker-compose-scale.yml específico para isso usando o Traefik como Load Balance
 
-No outro terminal rodar docker-compose para aumentar instancias
+14 - Subindo o app e redis via Docker Compose. Após a execução do Docker Compose, o app estará disponível da mesma fora mencionado (http://localhost:4000). Abra o browser novamente e recarregue algumas, observe que o hostname não variou até então.
+
+    Gerando as imagens
+    #docker-compose -f docker-compose-scale.yml build
+
+    Executando os containers
+    #docker-compose -f docker-compose-scale.yml up -d  
+
+15 - O arquivo de configuração docker-compose-scale.yml tem dois serviços: hello e redis, crie novas instâncias usando o argumento _scale=5_.
     
     #docker-compose -f docker-compose-scale.yml up -d --scale hello=5
+
 
     #docker inspect
 
