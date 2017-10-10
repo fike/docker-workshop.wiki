@@ -157,3 +157,19 @@ Abra o browser novamente em `http://localhost:4000/` e recarregue a página algu
 
         Compila uma aplicação Go
         $ docker run  --rm -v "$PWD":/d/helloworld -w /d/helloworld golang go build helloworld.go
+
+## Extra: Docker Registry
+
+Acesse https://hub.docker.com, lá você encontra uma biblioteca de inúmeras imagens Docker!
+
+Crie uma conta no site, e você pode agora publicar suas próprias imagens! Todas as imagens são nomeadas seguindo o padrão `repositorio/imagem:tag`; `repositorio` corresponde ao id de sua conta ou de sua organização (por exemplo, https://hub.docker.com/r/quintoandar).
+
+Para publicar uma imagem, troque o tag de uma imagem para seguir a convenção, e então utilize `docker push`:
+
+         $ docker tag hello <nome-de-sua-conta>/hello
+         $ docker push <nome-de-sua-conta>/hello
+
+Agora todo o mundo pode baixar e rodar sua imagem!
+
+         $ docker pull <nome-de-sua-conta>/hello
+
