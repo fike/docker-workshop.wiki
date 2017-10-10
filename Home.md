@@ -1,5 +1,7 @@
 Este é um workshop de introdução ao Docker, o app usado neste workshop é basicamente o Hello World em Python da documentação oficial do Docker. Siga os passos abaixo, converse com outras pessoas que estão participando do workshop e/ou com os responsáveis sobre qualquer dúvida sobre os passos.
 
+## Docker 101
+
 1. Clonar o repositório Git do workshop
 
         $ git clone https://github.com/fike/docker-workshop.git
@@ -34,9 +36,9 @@ Este é um workshop de introdução ao Docker, o app usado neste workshop é bas
         $ docker inspect -f '{{index .ContainerConfig.Labels "app"}}' hello:2
         hello
      
-5. Para acessar uma porta dentro de um container é necessário passar para o Docker quais portas serão expostas. O app do workshop roda na porta 80/TCP, para acessar essa porta é necessário dizer para o Docker qual porta externa será mapeada. O parâmetro de mapeamento de porta é sempre `PORTA_EXTERNA:PORTA_INTERNA`.
+5. Para acessar uma porta dentro de um container é necessário passar para o Docker quais portas serão expostas. O app do workshop roda na porta 80/TCP, para acessar essa porta é necessário dizer para o Docker qual porta externa será mapeada. O mapeamento de porta é dado por `-p PORTA_EXTERNA:PORTA_INTERNA`.
 
-    O comand `-d` faz com que o container rode no _background_.
+    O parâmetro `-d` faz com que o container rode no _background_.
 
         $ docker run -d -p 4000:80 hello
 
@@ -52,85 +54,106 @@ Este é um workshop de introdução ao Docker, o app usado neste workshop é bas
 
     ***
 
-O Hello World do app deste workshop usa o Redis para contar os acessos. Mas antes de subir o Redis é necessário criar uma rede na qual será feita a comunicação do app e ele.
+O Hello World do app deste workshop usa o [Redis](https://redis.io/) para contar os acessos (como não subimos o Redis, o contador está desativado!). Mas antes de subir o Redis é necessário criar uma rede na qual será feita a comunicação entre o app e ele:
 
-6 - Criar a rede _workshop_
+6. Criar a rede _workshop_
 
-    #docker network create workshop
+        $ docker network create workshop
 
-7 - A rede criada é só rodar o container do Redis e do App na mesma rede. Não se esqueça de finalizar o container do app.
+7. A rede criada, é só rodar o container do Redis e do App na mesma rede. Não se esqueça de finalizar o container anterior que está no _background_!
     
-    Finalizar o container do app
-    #docker stop $(docker ps | grep hello | awk '{ print $1 }')
+        Finalizar o container do app
+        $ docker stop $(docker ps | grep hello | awk '{ print $1 }')
     
-    Executando o redis
-    #docker run -d --name redis --network workshop redis
+        Executando o Redis
+        $ docker run -d --name redis --network workshop redis
     
-    Executando o app
-    #docker run -d --name hello --network workshop -p 4000:80 hello
+        Executando o app
+        $ docker run -d --name hello --network workshop -p 4000:80 hello
 
-8 - Como passo 5, abra no browser a URL http://localhost:4000/ ou clique no **4000** se estiver usando o Play-With-Docker. Faça o reload algumas vezes, contador irá funcionar desta vez. 
+8. Como no passo 5, abra no browser a URL http://localhost:4000/ ou clique no **4000** se estiver usando o Play-With-Docker. Faça o reload algumas vezes, contador irá funcionar desta vez. 
 
-9 - Compartilhando volumes (State-full cases). O Docker possibilita compartilhar volumes entre containers e simples de fazer.
+9. Compartilhando volumes (_stateful cases_). O Docker possibilita compartilhar volumes entre containers de forma bastante simples:
 
-    Criando volume
-    #docker volume create workshop_data
+        Criando volume
+        $ docker volume create workshop_data
     
-    Lista os volumes criados
-    #docker volume ls
+        Lista os volumes criados
+        $ docker volume ls
 
-    Executar um container e criar um arquivo com alguma informação
-    #docker run --it -v workshop_data:/storage debian bash
-    #echo “Oi, consegue ler?“ > /storage/README
-    #exit
+10. Vamos agora iniciar um container com acesso ao volume compartilhado. O mapeamento de volume é dado por `-v VOLUME_HOST:VOLUME_CONTAINER`.
 
-10 - O container no passo anterior criou um arquivo em /storage como o nome README. Acrescente mais uma informação executando outro container
+    Os parâmetros `-it` conectam seu terminal com um terminal _dentro_ do contêiner.
 
-    #docker run --it -v workshop_data:/storage debian bash
-    #cat /storage/REAME
-    #echo “Sim, consigo ler!” >> /storage/README
-    #exit
+        Executar um container e criar um arquivo com alguma informação
+        $ docker run -it -v workshop_data:/storage debian bash
+        $ echo "Oi, consegue ler?" > /storage/README
+        $ exit
 
-O Docker Compose facilita a comunicação de entre containers para fazer testes ou em desenvolvimento de aplicações. (Não deve ser usado em ambientes de produção)
-No diretório do workshop há um arquivo docker-compose.yml no qual tem as informações para subir o app deste workshop e o Redis. 
+11. O container no passo anterior criou um arquivo em '/storage' como o nome README. Acrescente mais uma informação executando outro container:
+
+        $ docker run -it -v workshop_data:/storage debian bash
+        $ cat /storage/README
+        $ echo "Sim, consigo ler!" >> /storage/README
+        $ exit
+
+## Docker Compose
+
+O Docker Compose facilita a comunicação de entre containers para fazer testes ou em desenvolvimento de aplicações (não deve ser usado em ambientes de produção). No diretório do workshop há um arquivo `docker-compose.yml` no qual tem as informações para subir o app deste workshop e o Redis.
     
-11 - Gerando as imagens    
+12. Gerando as imagens:  
 
-    #docker-compose build
+        Parar todos os containers
+        $ docker stop $(docker ps -aq)
+        
+        $ docker-compose build
 
-12 - Executando os containers via Docker Compose. Como o docker (comando), o Docker Compose também tem o argumento **ps** para listar os containers.
+13. Como o Docker (comando), o Docker Compose também tem o argumento **ps** para listar os containers.
 
-    #docker-compose up 
+        Rodar os containers no background
+        $ docker-compose up -d
     
-    Listar o containers em execução
-    #docker-compose ls 
+        Listar o containers em execução
+        $ docker-compose ps
 
-13 - Finalize os containers em execução
+Você pode abrir novamente o browser `http://localhost:4000/` ou clicar no **4000** se estiver usando o **play-with-docker**. Note que o contador reniciou.
 
-    #docker-compose stop
+14. Finalize os containers em execução:
 
-Com o Docker Compose é possível simular o auto scale de alguns IaaS e orquestradores de containers, no repositório deste workshop tem o arquivo docker-compose-scale.yml específico para isso usando o Traefik como Load Balance. (**Ainda não funciona no Play-With-Docker**)
+        $ docker-compose stop
 
-14 - Subindo o app e redis via Docker Compose. Após a execução do Docker Compose, o app estará disponível da mesma fora mencionado (http://localhost:4000). Abra o browser novamente e recarregue algumas, observe que o hostname não variou até então.
+Com o Docker Compose é possível simular o _auto-scale_ de alguns [IaaS](https://azure.microsoft.com/en-us/overview/what-is-iaas/) e orquestradores de _containers_, no repositório deste workshop tem o arquivo 'docker-compose-scale.yml' específico para isso usando o Traefik como _Load Balancer_.
 
-    Gerando as imagens
-    #docker-compose -f docker-compose-scale.yml build
+## Extra: Auto-Scaling
 
-    Executando os containers
-    #docker-compose -f docker-compose-scale.yml up -d  
+**Ainda não funciona no Play-With-Docker!**
 
-15 - O arquivo de configuração docker-compose-scale.yml tem dois serviços: hello e redis. O  comando abaixo irá aumentar os containers de hello para 5
+15. Subindo o app e Redis via Docker Compose. Após a execução do Docker Compose, o app estará disponível da mesma fora mencionado (`http://localhost:4000`). Abra o browser novamente e recarregue algumas vezes, observe que o hostname não varia.
+
+        Gerando as imagens
+        $ docker-compose -f docker-compose-scale.yml build
+
+        Executando os containers
+        $ docker-compose -f docker-compose-scale.yml up -d  
+
+16. O arquivo de configuração `docker-compose-scale.yml` tem dois serviços: `hello` e `redis`. O  comando abaixo irá aumenta o número de containers de `hello` para 5:
     
-    #docker-compose -f docker-compose-scale.yml up -d --scale hello=5
+        $ docker-compose -f docker-compose-scale.yml up -d --scale hello=5
 
-Abra o browser novamente em http://localhost:4000/ e recarregue a página algumas vezes. O hostname deverá ser diferente toda vez que abrir a página, isso porque a cada requisição o Traefik está enviando a requisição para um container.
+Abra o browser novamente em `http://localhost:4000/` e recarregue a página algumas vezes. O hostname deverá ser diferente toda vez que abrir a página, isso porque a cada requisição o Traefik está enviando a requisição para um container.
 
-16 - Alguns comandos avançados. 
+## Extra: Mais Comandos
 
-    #docker inspect
+17. Alguns comandos avançados:
 
-    #docker system prune
- 
-    #docker rm $(docker ps -a -q -f status=exited)
+        Adquire informações detalhadas sobre um object Docker
+        $ docker inspect
 
-    #docker run  --rm -v "$PWD":/d/helloworld -w /d/helloworld golang go build helloworld.go
+        Remove objetos Docker não usados (containers, imagens, redes e volumes)
+        $ docker system prune
+
+        Remove apenas os containers parados
+        $ docker rm $(docker ps -aq -f status=exited)
+
+        Compila uma aplicação Go
+        $ docker run  --rm -v "$PWD":/d/helloworld -w /d/helloworld golang go build helloworld.go
