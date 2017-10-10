@@ -1,39 +1,56 @@
-Este é um workshop de introdução ao Docker, o app usado neste workshop é basicamente o hello world em python da documentação oficial da Docker. Siga os passos abaixo, converse com outras pessoas que estão participando do workshop e/ou com os responsáveis sobre qualquer dúvida sobre os passos.
+Este é um workshop de introdução ao Docker, o app usado neste workshop é basicamente o Hello World em Python da documentação oficial do Docker. Siga os passos abaixo, converse com outras pessoas que estão participando do workshop e/ou com os responsáveis sobre qualquer dúvida sobre os passos.
 
-1 - Clonar o repositório Git do workshop
+1. Clonar o repositório Git do workshop
 
-    #git clone https://github.com/fike/docker-workshop.git
-    #cd docker-workshop
+        $ git clone https://github.com/fike/docker-workshop.git
+        $ cd docker-workshop
 
-2 - O docker gera as imagens de containers através das instruções contidas no [Dockerfile](https://docs.docker.com/engine/reference/builder/). Para criar uma image usando Dockerfile usa-se o comando **docker build**. O -t é para definir o nome da imagem (tag).
+2. O Docker gera as imagens de containers através das instruções contidas no [Dockerfile](https://docs.docker.com/engine/reference/builder/). Para criar uma image usando Dockerfile usa-se o comando `docker build`. O `-t` é para definir o nome da imagem (tag).
     
-    #docker build -t hello .
+        $ docker build -t hello .
 
-**Bônus**: Uma leitura posterior é recomendada no "[Best practices for writing Dockerfiles](https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/)"
+    **Bônus**: uma leitura posterior é recomendada no "[Best practices for writing Dockerfiles](https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/)"
 
-3 - A imagem criada será criada no computador onde foi executado o docker build, as imagens em cache/armazenadas podem ser visualizadas usando o comando abaixo:
+3. A imagem será criada no computador onde foi executado o `docker build`, as imagens em cache/armazenadas podem ser visualizadas usando o comando abaixo:
 
-    #docker images
+        $ docker images
+        REPOSITORY          TAG                 IMAGE ID            CREATED              SIZE
+        hello               latest              5877ef9de68e        About a minute ago   196MB
 
-4 - Se quiser gerar novamente uma imagem e manter a anterior com o mesmo nome, pode-se definir uma tag no momento da geração da imagem.
+    Perceba que a imagem é gerada por padrão com a tag `latest`.
 
-    #docker build -t hello:1 .
+4. Se quiser gerar novamente uma imagem e manter a anterior com o mesmo nome, pode-se definir uma tag no momento da geração da imagem.
 
-**Bônus**: Uma boa prática recomendada para gerenciar versão da imagem, mantenedor da imagem e qualquer outras informação; recomendá-se usar o LABEL no Dockerfile ou usar o parâmetro --label
+        $ docker build -t hello:1 .
 
-    Gera a imagem com diversos label
-    #docker build -t hello:2 --label app=hello --label MAINTAINER="Foo bar <foo@bar.com>"  --label build=1 .
+    **Bônus**: uma boa prática recomendada para gerenciar versão da imagem, mantenedor da imagem e qualquer outras informações (metadados); recomenda-se usar o `LABEL` no Dockerfile ou usar o parâmetro `--label`:
 
-    Lista as imagens
-    #docker images
+        Gera a imagem com diversos label
+        $ docker build -t hello:2 --label app=hello --label MAINTAINER="Foo bar <foo@bar.com>"  --label build=1 .
 
-5 - Para acessar uma porta dentro de um container é necessário passar para o Docker quais portas serão expostas. O app do workshop roda na porta 80/TCP, para acessar essa porta é necessário dizer para o Docker qual porta externa será mapeada. O parâmetro de mapeamento de porta é sempre POR_EXTERNA:PORTA_INTERNA.
+        $ docker inspect -f '{{index .ContainerConfig.Labels}}' hello:2
+        map[MAINTAINER:Foo bar <foo@bar.com> app:hello build:1]
 
-    #docker run -d -p 4000:80 hello
+        $ docker inspect -f '{{index .ContainerConfig.Labels "app"}}' hello:2
+        hello
+     
+5. Para acessar uma porta dentro de um container é necessário passar para o Docker quais portas serão expostas. O app do workshop roda na porta 80/TCP, para acessar essa porta é necessário dizer para o Docker qual porta externa será mapeada. O parâmetro de mapeamento de porta é sempre `PORTA_EXTERNA:PORTA_INTERNA`.
 
-O site estará disponível via http://localhost:4000 ou um pequeno link no play-with-docker com o número 4000.
+    O comand `-d` faz com que o container rode no _background_.
 
-![](https://lh5.googleusercontent.com/aCw9pUcku2v52X_YO9Ef-XpFfQmfPsiyYp6d180McUduI5vNL_0_rppJaR3w-lZRIzxDHVyi=w1920-h970)
+        $ docker run -d -p 4000:80 hello
+
+    O site estará disponível via `http://localhost:4000`, se você executou o comando em seu computador, ou em um pequeno link no **play-with-docker** com o número 4000.
+
+    ***
+
+    ![image](https://user-images.githubusercontent.com/7269710/31366135-e58a108a-ad45-11e7-8298-e1255ab8e311.png)
+
+    ***
+
+    ![image](https://user-images.githubusercontent.com/7269710/31366181-22af61ae-ad46-11e7-9b99-fec4efa8a04c.png)
+
+    ***
 
 O Hello World do app deste workshop usa o Redis para contar os acessos. Mas antes de subir o Redis é necessário criar uma rede na qual será feita a comunicação do app e ele.
 
