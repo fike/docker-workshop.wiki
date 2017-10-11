@@ -82,20 +82,26 @@ O Hello World do app deste workshop usa o [Redis](https://redis.io/) para contar
         $ docker volume ls
 
 10. Vamos agora iniciar um container com acesso ao volume compartilhado. O mapeamento de volume é dado por `-v VOLUME_HOST:VOLUME_CONTAINER`.
+  
+  
+    > VOLUME_CONTAINER é o path que o volume será montado no container
 
+    
     Os parâmetros `-it` conectam seu terminal com um terminal _dentro_ do contêiner.
 
         Executar um container e criar um arquivo com alguma informação
         $ docker run -it -v workshop_data:/storage debian bash
         $ echo "Oi, consegue ler?" > /storage/README
         $ exit
-
+ 
 11. O container no passo anterior criou um arquivo em '/storage' como o nome README. Acrescente mais uma informação executando outro container:
 
         $ docker run -it -v workshop_data:/storage debian bash
         $ cat /storage/README
         $ echo "Sim, consigo ler!" >> /storage/README
         $ exit
+
+    **Extra**: Como compartilhar um diretório do host com o container? 
 
 ## Docker Compose
 
