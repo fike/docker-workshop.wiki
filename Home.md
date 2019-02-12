@@ -2,6 +2,11 @@ Este é um workshop de introdução ao Docker, o app usado neste workshop é bas
 
 ## Docker 101
 
+0. Abra o Play-With-Docker ou use Docker instalado no seu computador. Necessário ter uma conta na docker.
+
+- [https://labs.play-with-docker.com/](https://labs.play-with-docker.com/)
+- [Para abrir uma conta no Docker](https://hub.docker.com/signup?next=%2F%3Fref%3Dlogin)
+
 1. Clonar o repositório Git do workshop
 
         $ git clone https://github.com/fike/docker-workshop.git
